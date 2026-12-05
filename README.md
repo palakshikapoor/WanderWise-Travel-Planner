@@ -1,62 +1,102 @@
-# WanderWise — Travel Planning & Booking Platform
+# WanderWise – Travel Planning & Booking Platform
 
-A full-stack capstone starter project based on the Travel Planning & Booking Platform domain in the Capstone Project Handbook.
+## About the Project
+
+WanderWise is a full-stack travel planning web application that helps users explore destinations, discover travel packages, plan trips, and manage bookings. It provides a simple interface for travellers and management features for administrators.
+
+The project uses a simulated payment process for demonstration purposes. No real payments are processed.
 
 ## Features
-- Responsive destination discovery with search and category filters
-- Register/login with bcrypt password hashing and JWT authentication
-- Roles: `traveller`, `provider`, `admin`; protected backend routes
-- Destination and package catalogue backed by MongoDB
-- Create trips and day-wise itinerary items; add and delete itinerary activities
-- Booking requests with unique booking reference and simulated payment status (no real card data)
-- Traveller booking history and cancellation of eligible pending bookings
-- Provider dashboard to confirm/reject booking requests
-- Admin dashboard to create destinations and packages and view bookings
-- Reviews for packages; seed data for quick demo
-- REST API, validation, centralized error handling, environment variables
 
-## Technology
-- Frontend: React + Vite + plain CSS
-- Backend: Node.js + Express
-- Database: MongoDB + Mongoose
-- Authentication: JWT + bcryptjs
+- **Destination Discovery:** Explore destinations with descriptions, highlights, and travel information.
+- **Travel Packages:** Browse available travel packages and their details.
+- **User Authentication:** Register and log in to access relevant features.
+- **Trip Planning:** Plan and manage travel arrangements.
+- **Booking Management:** Create and manage bookings.
+- **Demo Payments:** Simulated payment options for demonstration.
+- **Reviews:** View and submit destination or travel-related reviews.
+- **Admin Features:** Manage travel-related information through administrative features.
 
-## Requirements
-Install Node.js 20+ and MongoDB Community locally, or create a MongoDB Atlas database.
+## Tech Stack
 
-## Run locally
-Open a terminal in the project folder.
+| Technology | Purpose |
+|---|---|
+| React | Frontend user interface |
+| Vite | Frontend development and build tool |
+| JavaScript, HTML, CSS | Application development and styling |
+| Node.js | Backend runtime |
+| Express.js | Backend API |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB data modelling |
+| Git and GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 
-### 1. Configure backend
+## Project Structure
+
+```text
+WanderWise/
+├── client/          # React frontend
+│   └── src/
+├── server/          # Node.js and Express backend
+│   └── src/
+├── README.md
+└── .gitignore
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- A MongoDB Atlas account or accessible MongoDB database
+- Git
+
+### 1. Clone the Repository
+
 ```bash
-cd server
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd travel-planner-project
+```
+
+Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
+
+### 2. Install Dependencies
+
+```bash
 npm install
+npm --prefix server install
+npm --prefix client install
 ```
-Copy `.env.example` to `.env` and set `MONGO_URI` and a long random `JWT_SECRET`.
 
-### 2. Seed sample data
-Make sure MongoDB is running, then:
-```bash
-npm run seed
+### 3. Configure Environment Variables
+
+Create the required `.env` files using the environment variable names expected by the backend and frontend configuration.
+
+Configure your MongoDB connection string and other required server settings in the backend environment file.
+
+For the frontend, configure:
+
+```env
+VITE_API_URL=http://localhost:5000/api
 ```
-Demo accounts (password for all: `TravelDemo123!`):
-- Admin: `admin@wanderwise.demo`
-- Provider: `provider@wanderwise.demo`
-- Traveller: `traveller@wanderwise.demo`
 
-### 3. Start backend
+Do not upload database credentials, secret keys, or private environment files to GitHub.
+
+### 4. Start the Application
+
+From the project root, run:
+
 ```bash
 npm run dev
 ```
-Backend runs at `http://localhost:5000`.
 
-### 4. Start frontend in a second terminal
-```bash
-cd client
-npm install
-npm run dev
-```
-Open the URL printed by Vite (normally `http://localhost:5173`).
+Open the local frontend URL displayed in the terminal by Vite. The backend runs separately through the project's development scripts.
+
+## Learning Outcomes
+
+This project provided practical experience in full-stack web development, REST API integration, database management, authentication, version control, and cloud deployment.
+
 
 
 ## API overview
@@ -69,9 +109,3 @@ Open the URL printed by Vite (normally `http://localhost:5173`).
 - `GET /api/admin/summary` (admin)
 
 
-
-## Important notes
-- This is a local demonstration project, not a production travel agency or live booking/payment service.
-- Payment is simulated. No payment card details are collected or stored.
-- Change demo passwords and secrets before any deployment. Restrict CORS and add production-grade rate limiting, email verification, upload scanning and monitoring before public use.
-- Understand and personalize the code before submission; cite libraries and any assets you use, as required by the handbook.
