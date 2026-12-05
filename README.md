@@ -58,8 +58,6 @@ npm run dev
 ```
 Open the URL printed by Vite (normally `http://localhost:5173`).
 
-## Environment variables
-See `server/.env.example`. Never commit `.env` or publish database credentials/JWT secrets.
 
 ## API overview
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
@@ -70,14 +68,7 @@ See `server/.env.example`. Never commit `.env` or publish database credentials/J
 - `POST /api/reviews`, `GET /api/reviews/package/:packageId`
 - `GET /api/admin/summary` (admin)
 
-## Capstone demo walkthrough
-1. Sign in as traveller; browse destinations and packages.
-2. Create a trip and add day-wise activities.
-3. Book a package; choose the clearly labelled simulated payment option.
-4. Sign in as provider and confirm/reject the booking.
-5. Return to traveller and inspect booking status; leave a review for a completed service.
-6. Sign in as admin to add a destination/package and view the dashboard.
-7. Show persistence by refreshing the page and demonstrate protected routes/API responses.
+
 
 ## Important notes
 - This is a local demonstration project, not a production travel agency or live booking/payment service.
